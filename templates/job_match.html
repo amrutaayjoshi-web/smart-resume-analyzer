@@ -1,0 +1,568 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Job Matching | ResumeAI{% endblock %}
+
+{% block content %}
+
+<style>
+.job-container {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+}
+
+.job-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.job-heading h1 {
+    font-size: 36px;
+    color: #21145e;
+}
+
+.job-heading p {
+    color: #64748b;
+    font-size: 17px;
+}
+
+.job-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+}
+
+.job-card h2 {
+    color: #28196b;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.job-textarea {
+    width: 100%;
+    min-height: 220px;
+    padding: 17px;
+    border: 1px solid #d5d9e5;
+    border-radius: 12px;
+    font-size: 16px;
+    resize: vertical;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+
+.job-textarea:focus {
+    outline: none;
+    border-color: #5145e5;
+    box-shadow: 0 0 0 3px #5145e522;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: linear-gradient(135deg,#5145e5,#31208c);
+    color: white;
+    padding: 15px 28px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 18px;
+    text-decoration: none;
+}
+
+.primary-btn:hover {
+    opacity: 0.9;
+}
+
+.resume-info {
+    background: #eef2ff;
+    color: #3730a3;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.error-message {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.result-hero {
+    text-align: center;
+    padding: 35px;
+    background: linear-gradient(135deg,#f0edff,#e8eaff);
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.percentage {
+    font-size: 65px;
+    font-weight: bold;
+    color: #4932c7;
+}
+
+.progress-track {
+    width: 100%;
+    height: 13px;
+    background: #e2def7;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg,#7962ed,#3822bb);
+    border-radius: 20px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.skill-tag {
+    display: inline-block;
+    padding: 9px 14px;
+    margin: 5px;
+    border-radius: 25px;
+    font-size: 14px;
+    background: #eeeaff;
+    color: #4932a8;
+}
+
+.missing-tag {
+    background: #fff0e8;
+    color: #b45309;
+}
+
+.additional-tag {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+.job-recommendation {
+    border: 1px solid #e6e4f5;
+    padding: 20px;
+    border-radius: 14px;
+    margin-top: 16px;
+    background: #fcfbff;
+}
+
+.job-recommendation h3 {
+    font-size: 20px;
+    color: #302078;
+    margin-top: 0;
+}
+
+.job-percent {
+    font-size: 25px;
+    color: #5145d5;
+    font-weight: bold;
+}
+
+.job-detail {
+    color: #5e6478;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.learning-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
+
+.learning-item h3 {
+    color: #4333a5;
+    margin: 0 0 8px;
+}
+
+.suggestion-item {
+    background: #f7f7ff;
+    border-left: 4px solid #5945d5;
+    padding: 17px;
+    border-radius: 9px;
+    margin-bottom: 13px;
+    line-height: 1.6;
+}
+
+.action-item {
+    display: flex;
+    gap: 15px;
+    background: #f8f7ff;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
+
+.action-number {
+    background: #5145e5;
+    color: white;
+    min-width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.action-item h3 {
+    margin: 0 0 7px;
+    color: #302078;
+    font-size: 17px;
+}
+
+.action-item p {
+    margin: 0;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.ai-feedback {
+    background: #f7f7ff;
+    border-left: 5px solid #5145e5;
+    padding: 22px;
+    border-radius: 12px;
+    color: #374151;
+    line-height: 1.8;
+    font-size: 15px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ai-heading {
+    color: #302078;
+    margin-bottom: 12px;
+}
+
+.back-link {
+    display: inline-block;
+    color: #4932c7;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+@media(max-width:700px) {
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .job-container {
+        padding: 12px;
+    }
+
+    .job-card {
+        padding: 20px;
+    }
+
+    .job-heading h1 {
+        font-size: 28px;
+    }
+
+    .percentage {
+        font-size: 48px;
+    }
+}
+</style>
+
+<div class="job-container">
+
+    <div class="job-heading">
+        <h1>🎯 Smart Job Matching</h1>
+        <p>Find the right career opportunities based on your resume skills.</p>
+    </div>
+
+    {% if error %}
+        <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    <div class="job-card">
+
+        <h2>📄 Your Resume</h2>
+
+        {% if resume_uploaded %}
+
+            <div class="resume-info">
+                ✓ Resume Ready: <strong>{{ resume_filename }}</strong>
+            </div>
+
+            <h2>💼 Enter Job Description</h2>
+
+            <form method="POST" action="{{ url_for('job_match') }}">
+
+                <textarea
+                    class="job-textarea"
+                    name="job_description"
+                    placeholder="Paste your complete job description here..."
+                    required>{{ request.form.get('job_description', '') }}</textarea>
+
+                <button type="submit" class="primary-btn">
+                    ✨ Analyze Job Match
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <p>Please upload and analyze your resume first.</p>
+
+            <a href="{{ url_for('analyze') }}" class="primary-btn">
+                Upload Resume
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    {% if resume_uploaded %}
+
+    <div class="job-card">
+
+        <h2>🎯 Recommended Jobs For You</h2>
+
+        <p>
+            These job roles are suggested based on the skills detected
+            in your uploaded resume.
+        </p>
+
+        {% if job_recommendations %}
+
+            {% for job in job_recommendations %}
+
+                <div class="job-recommendation">
+
+                    <h3>{{ job.title }}</h3>
+
+                    <div class="job-percent">
+                        {{ job.percentage }}% Match
+                    </div>
+
+                    <div class="progress-track">
+                        <div
+                            class="progress-fill"
+                            style="width: {{ job.percentage }}%;">
+                        </div>
+                    </div>
+
+                    <div class="job-detail">
+
+                        <p>
+                            <strong>Matched Skills:</strong><br>
+                            {{ job.matched_skills | join(', ') if job.matched_skills else 'None detected' }}
+                        </p>
+
+                        <p>
+                            <strong>Skills to Learn:</strong><br>
+                            {{ job.missing_skills | join(', ') if job.missing_skills else 'All required skills detected' }}
+                        </p>
+
+                        <p>
+                            <strong>Total Required Skills:</strong>
+                            {{ job.total_skills }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>
+                No matching job roles found. Add more relevant skills
+                to your resume to explore opportunities.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+    {% if match_result %}
+
+    <div class="job-card">
+
+        <div class="result-hero">
+
+            <div class="percentage">
+                {{ match_result.percentage }}%
+            </div>
+
+            <h2>{{ match_result.rating }}</h2>
+
+            <p>
+                {{ match_result.total_matched }}
+                out of
+                {{ match_result.total_job_skills }}
+                required skills matched.
+            </p>
+
+            <div class="progress-track">
+                <div
+                    class="progress-fill"
+                    style="width: {{ match_result.percentage }}%;">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="result-grid">
+
+            <div class="job-card">
+
+                <h2>✅ Matched Skills</h2>
+
+                {% if match_result.matched_skills %}
+
+                    {% for skill in match_result.matched_skills %}
+                        <span class="skill-tag">{{ skill }}</span>
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>No matching skills found.</p>
+
+                {% endif %}
+
+            </div>
+
+            <div class="job-card">
+
+                <h2>⚠️ Missing Skills</h2>
+
+                {% if match_result.missing_skills %}
+
+                    {% for skill in match_result.missing_skills %}
+                        <span class="skill-tag missing-tag">{{ skill }}</span>
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>Excellent! No missing skills detected.</p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <div class="job-card">
+
+            <h2>⭐ Your Additional Skills</h2>
+
+            {% if match_result.additional_skills %}
+
+                {% for skill in match_result.additional_skills %}
+                    <span class="skill-tag additional-tag">{{ skill }}</span>
+                {% endfor %}
+
+            {% else %}
+
+                <p>No additional skills detected.</p>
+
+            {% endif %}
+
+        </div>
+
+        <div class="job-card">
+
+            <h2>📚 Recommended Learning Plan</h2>
+
+            {% if match_result.learning_suggestions %}
+
+                {% for item in match_result.learning_suggestions %}
+
+                    <div class="learning-item">
+                        <h3>🎯 {{ item.skill }}</h3>
+                        <p>{{ item.suggestion }}</p>
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>All recognized job skills are present in your resume.</p>
+
+            {% endif %}
+
+        </div>
+
+        <div class="job-card">
+
+            <h2>💡 Resume Improvement Suggestions</h2>
+
+            {% for suggestion in match_result.improvement_suggestions %}
+
+                <div class="suggestion-item">
+                    ✓ {{ suggestion }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="job-card">
+
+            <h2>🚀 Career Improvement Action Plan</h2>
+
+            {% for step in match_result.action_plan %}
+
+                <div class="action-item">
+
+                    <div class="action-number">
+                        {{ loop.index }}
+                    </div>
+
+                    <div>
+                        <h3>{{ step.title }}</h3>
+                        <p>{{ step.description }}</p>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="job-card">
+
+            <h2 class="ai-heading">
+                🤖 Gemini AI Job Matching Analysis
+            </h2>
+
+            <p>
+                Personalized AI-powered analysis of your resume
+                based on the job description.
+            </p>
+
+            <div class="ai-feedback">{{ match_result.ai_feedback | default('AI feedback is not available.') }}</div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <div style="text-align:center;">
+        <a href="{{ url_for('home') }}" class="back-link">
+            ← Back to Home
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

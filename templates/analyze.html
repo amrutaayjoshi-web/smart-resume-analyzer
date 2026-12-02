@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyze Resume | ResumeAI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(22,24,65,.80),
+                                rgba(42,35,100,.84)),
+                url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 7%;
+            background: rgba(255,255,255,.97);
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: bold;
+            color: #5145e5;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #30344a;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .main {
+            min-height: 76vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 65px 20px;
+        }
+
+        .upload-card {
+            width: 100%;
+            max-width: 680px;
+            background: white;
+            padding: 55px 45px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 20px 60px #00000040;
+        }
+
+        .icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 38px;
+            color: #171d36;
+            margin-bottom: 17px;
+        }
+
+        .subtitle {
+            color: #747b91;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+
+        .upload-area {
+            padding: 38px 20px;
+            border: 2px dashed #9388ef;
+            background: #f8f7ff;
+            border-radius: 17px;
+            margin-bottom: 27px;
+        }
+
+        .upload-area h3 {
+            font-size: 20px;
+            color: #343b5b;
+            margin-bottom: 12px;
+        }
+
+        .upload-area p {
+            font-size: 15px;
+            color: #858aa0;
+            margin-bottom: 22px;
+        }
+
+        input[type="file"] {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            margin: auto;
+            padding: 14px;
+            background: white;
+            border: 1px solid #deddf0;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        .upload-btn {
+            width: 100%;
+            padding: 17px;
+            border: none;
+            border-radius: 11px;
+            background: #5145e5;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .supported {
+            font-size: 14px;
+            color: #8b90a3;
+            margin-top: 22px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 27px;
+            color: #5145e5;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: white;
+            background: rgba(20,20,50,.5);
+            font-size: 14px;
+        }
+
+        @media(max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .upload-card {
+                padding: 35px 20px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="{{ url_for('home') }}" class="brand">
+        ✦ ResumeAI
+    </a>
+
+    <div class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('analyze') }}">Analyze Resume</a>
+        <a href="{{ url_for('job_match') }}">Job Match</a>
+        <a href="{{ url_for('about') }}">About</a>
+    </div>
+
+</nav>
+
+<main class="main">
+
+    <div class="upload-card">
+
+        <div class="icon">📄</div>
+
+        <h1>Analyze Your Resume</h1>
+
+        <p class="subtitle">
+            Upload your professional resume.
+            Our system will extract your resume content
+            and prepare it for AI-powered analysis.
+        </p>
+
+        <form action="{{ url_for('analyze') }}"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <div class="upload-area">
+
+                <h3>☁️ Upload Your Resume</h3>
+
+                <p>Select a PDF or DOCX file from your computer.</p>
+
+                <input type="file"
+                       name="resume"
+                       accept=".pdf,.docx"
+                       required>
+
+            </div>
+
+            <button type="submit" class="upload-btn">
+                Upload & Extract Text →
+            </button>
+
+        </form>
+
+        <p class="supported">
+            Supported: PDF and DOCX | Maximum size: 10 MB
+        </p>
+
+        <a href="{{ url_for('home') }}" class="back-link">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    © 2026 ResumeAI | Smart Resume Analyzer
+</footer>
+
+</body>
+</html>

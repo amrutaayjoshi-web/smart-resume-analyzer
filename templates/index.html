@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResumeAI | Smart Resume Analyzer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #18203a;
+            background:
+                linear-gradient(rgba(240,240,255,.88),
+                                rgba(231,230,255,.92)),
+                url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 7%;
+            background: rgba(255,255,255,.96);
+            box-shadow: 0 3px 15px #00000010;
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: bold;
+            color: #5145e5;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #30344a;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #5145e5;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 105px 20px 75px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #e7e4ff;
+            color: #5145e5;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            line-height: 1.2;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #5145e5;
+        }
+
+        .hero p {
+            font-size: 19px;
+            line-height: 1.8;
+            color: #606780;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #5145e5;
+            color: white;
+            padding: 17px 34px;
+            border-radius: 10px;
+            margin-top: 32px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: bold;
+            box-shadow: 0 8px 20px #5145e550;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #382dc1;
+            transform: translateY(-3px);
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 30px 20px 90px;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,.94);
+            width: 290px;
+            padding: 35px 25px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 10px 30px #00000012;
+            transition: .3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px #5145e530;
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            font-size: 21px;
+            color: #5145e5;
+            margin-bottom: 13px;
+        }
+
+        .feature-card p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #646b80;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            background: rgba(255,255,255,.95);
+            color: #62677b;
+        }
+
+        @media(max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                gap: 13px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="{{ url_for('home') }}" class="brand">✦ ResumeAI</a>
+
+    <div class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('analyze') }}">Analyze Resume</a>
+        <a href="{{ url_for('job_match') }}">Job Match</a>
+        <a href="{{ url_for('about') }}">About</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <div class="tag">✦ AI POWERED CAREER ASSISTANT</div>
+
+    <h1>
+        Build a Better Resume<br>
+        with <span>Artificial Intelligence</span>
+    </h1>
+
+    <p>
+        Welcome to Smart Resume AI Analyzer.<br>
+        Analyze your resume and discover better career opportunities.
+    </p>
+
+    <a href="{{ url_for('analyze') }}" class="btn">
+        Analyze My Resume →
+    </a>
+
+</section>
+
+<section class="features">
+
+    <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h3>Resume Analysis</h3>
+        <p>Upload your resume and prepare it for smart resume analysis.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Job Matching</h3>
+        <p>Discover career opportunities that match your skills.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>Smart AI</h3>
+        <p>Explore intelligent tools to improve your professional profile.</p>
+    </div>
+
+</section>
+
+<footer class="footer">
+    © 2026 ResumeAI | Smart Resume Analyzer
+</footer>
+
+</body>
+</html>
